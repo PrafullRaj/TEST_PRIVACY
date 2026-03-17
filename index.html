@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Privacy Exposure Test</title>
+<style>
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.box{
+background:#1e293b;
+padding:20px;
+margin:20px auto;
+border-radius:10px;
+width:80%;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+border:none;
+border-radius:6px;
+background:#3b82f6;
+color:white;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Privacy Exposure Test</h1>
+<p>This page shows what information your browser exposes.</p>
+
+<div class="box">
+<h2>Device Information</h2>
+<p id="device"></p>
+</div>
+
+<div class="box">
+<h2>Screen Information</h2>
+<p id="screen"></p>
+</div>
+
+<div class="box">
+<h2>Timezone</h2>
+<p id="timezone"></p>
+</div>
+
+<div class="box">
+<h2>Language</h2>
+<p id="language"></p>
+</div>
+
+<div class="box">
+<h2>Public IP Address</h2>
+<p id="ip"></p>
+</div>
+
+<div class="box">
+<h2>Location Test</h2>
+<button onclick="getLocation()">Check Location</button>
+<p id="location"></p>
+</div>
+
+<script>
+
+// device
+document.getElementById("device").innerHTML = navigator.userAgent;
+
+// screen
+document.getElementById("screen").innerHTML =
+screen.width + " x " + screen.height;
+
+// timezone
+document.getElementById("timezone").innerHTML =
+Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+// language
+document.getElementById("language").innerHTML =
+navigator.language;
+
+
+// IP
+fetch("https://api.ipify.org?format=json")
+.then(res => res.json())
+.then(data => {
+document.getElementById("ip").innerHTML = data.ip;
+});
+
+
+// location
+function getLocation(){
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(function(pos){
+document.getElementById("location").innerHTML =
+"Latitude: "+pos.coords.latitude+
+"<br>Longitude: "+pos.coords.longitude;
+});
+}else{
+document.getElementById("location").innerHTML =
+"Location not supported";
+}
+}
+
+</script>
+
+</body>
+</html>
